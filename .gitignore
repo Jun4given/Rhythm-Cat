@@ -1,0 +1,4 @@
+tools/song-maker/out/
+tools/song-maker/__pycache__/
+tools/song-maker/*.wav
+tools/song-maker/*.pho

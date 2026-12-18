@@ -1,0 +1,144 @@
+# Rhythm Cat — Design
+
+Single source of truth for how the game works. Update this file whenever a rule changes.
+
+## Who and where
+- Player: a 6-year-old girl. She loves the music and customizing her cat.
+- Device: Samsung Galaxy tablet, Chrome, landscape, touch only. Installed from GitHub Pages as an offline app.
+- No ads, no real money, no accounts, nothing leaves the device. Silly-cute, never scary.
+
+## Current game (v2.x)
+
+### Songs (Night City)
+Five original K-pop-style songs with sung lyrics (see `tools/song-maker/songs_def.py`).
+
+| id | Name | BPM | Notes |
+|---|---|---|---|
+| pawsup | Paws Up | 112 | starter |
+| neon | Neon Claws | 128 | dance |
+| moon | Moonlight Mission | 96 | slow, long holds |
+| shadow | Shadow Pop | 120 | rap verse |
+| boss | Final Boss Night | 136 | hardest; becomes the Night City boss fight in Update 1 |
+
+Each song has two MP3 stems: `songs/<id>-music.mp3` and `songs/<id>-voice.mp3`, played in sync.
+
+### Play
+- 4 lanes. Cartoon shadow demons fall to paw pads at the hit line. Tap notes and hold notes (glowing beams).
+- A touch anywhere in a lane counts. Touches in the side margins count for the nearest lane.
+- Notes come from sung syllables, the drop's lead synth, and kicks and claps.
+
+### Difficulty
+
+| | Perfect | Great | Good | Penalty multiplier | Fall time |
+|---|---|---|---|---|---|
+| Kitten | ±70 ms | ±120 ms | ±180 ms | 0.5 | 2.3 s |
+| Cat | ±50 ms | ±90 ms | ±140 ms | 1 | 1.8 s |
+| Hunter | ±40 ms | ±75 ms | ±115 ms | 1 | 1.45 s |
+
+Hunter adds chords (two notes at once).
+
+### Scoring
+- Perfect +100, Great +70, Good +40. These are multiplied by the combo multiplier.
+- Miss −50 and stray tap −25. Letting go of a hold early is −25. Penalties are scaled by the difficulty's penalty multiplier.
+- Finishing a hold gives +50 × the combo multiplier.
+- Combo multiplier: x2 at a combo of 10, x3 at 25, x4 at 50. A miss, a stray tap, or an early release resets the combo.
+- A miss ducks the vocal stem to 15% for about 0.45 s, so the singing cuts out.
+- Dizzy cat: 4 stray taps within 2 s lock the lanes for 1 s while the cat spins.
+- The score never goes below 0.
+- Accuracy = (Perfect + 0.75·Great + 0.4·Good) / (notes + 0.5·stray taps).
+- Stars: 3 at accuracy ≥ 0.90, 2 at ≥ 0.75, 1 at ≥ 0.55, otherwise 0.
+- Fish earned = round(score / 400) + 15·stars, plus 30 for the first time she gets at least 1 star on that song and difficulty. Fish never decrease except when she buys something.
+
+### Shop items (current)
+- Fur: cream 0, orange 50, gray 50, pink 50, lavender 60, mint 80, gold 120, black (Midnight) 150.
+- Pattern: none 0, stripes 150, tuxedo 150, spots 150, calico 200.
+- Eyes: violet 0, blue 50, green 50, amber 80, hearts 150.
+- Headband: pink 0, cyan 50, gold 50, purple 50, rainbow 200.
+- Hat: none 0, bow 120, headphones 180, witch 200, ninja mask 220, crown 250.
+- Outfit: none 0, cape 300, hoodie 300, armor 450.
+- Gear: none 0, star wand 400, magic mic 450, sparkle sword 500.
+- Tap effects: stars 0, hearts 200, fish 250, rainbow 300.
+- Stages (song backgrounds): Night City 0, Candy Land 600, Space 700, Spooky Castle 800.
+- She can preview any item on the cat before buying it.
+
+### Grown-up settings
+Opened by holding the gear for 1.5 s. Contains volume, a timing offset (±300 ms), a 12-click tap test, and a two-tap reset of all progress.
+
+### Save data
+Stored in localStorage under the key `rhythmcat.v2`: `{fish, best:{song:{diff:{stars,score}}}, owned:["cat:id"], look:{fur,pattern,eyes,band,hat,outfit,gear,fx,stage}, vol, offset}`.
+New fields must be added with defaults. Never rename or remove fields.
+
+---
+
+## Open-world plan
+
+The menus become a town the cat walks around in.
+
+### Town (Update 1)
+- Top-down 2D town. The camera follows the cat.
+- A floating on-screen joystick in the bottom-left moves the cat, with a walk animation.
+- Buildings block movement. Walking into a door enters that building's interior screen. A back arrow returns her to the street.
+- Her pet follows her around town.
+- Districts open over time: Night City (Update 1), Candy Lane (Update 2), Space Port (Update 3), Spooky Hill (Update 4).
+- Each district is closed off by a gate showing a star count. A gate opens once she has enough total stars and has beaten the previous district's boss.
+- Interiors are simple rooms with a cute animal shopkeeper and shelves. The existing shop UI is reused inside: preview, then buy or equip.
+
+### Night City buildings (Update 1)
+- **Concert Hall:** pick a song, then a difficulty, then play. The boss fight is here too.
+- **Town Hall:** walking in starts the missions. It shows 3 daily missions with progress bars, and she taps to collect rewards.
+- **Town square fountain:** a daily treasure chest, once per local day. It holds 20–60 fish, or a 10% chance of a random cheap item she doesn't own.
+- **Boutique:** outfits.
+- **Hat Shop:** hats.
+- **Paint Salon:** fur, patterns, eyes, headbands.
+- **Gear Shop:** gear.
+- **Sparkle Shop:** tap effects.
+- **Stage Designer** (counter inside the Concert Hall): stages.
+- **Pet Shop** (new): pets follow her in town and sit beside her cat during songs, cheering on hits. Pets: bunny 300, puppy 350, owl 450, slime buddy (a friendly demon) 500, baby dragon 700, unicorn 900. No tigers.
+- **Radio Station:** daily remix (see below).
+- **Her House:** sticker book, trophy shelf (badges), and an outfit mirror where she can equip anything she owns.
+
+### Boss fights (Update 1)
+- Night City's boss is Final Boss Night. A big boss demon sits above the lanes with a health bar.
+- Every hit drains health in proportion to the points earned. On a miss, the boss laughs.
+- She wins if the boss's health reaches 0 by the end of the song. Losing still pays out fish, with a "try again" message.
+- First win: a badge, an exclusive item (Shadow Wings outfit), and the Candy Lane gate requirement is met.
+
+### Cat levels (Update 1)
+- XP per song = round(score / 100) + 25·stars.
+- Level n needs 100 + 40·(n−1) XP. Levels go up to 50.
+- Each level-up gives 20 fish.
+- Some shop items need a minimum level, shown as a lock with the level number.
+
+### Sticker book (Update 1)
+- Demon types: one per lane color (4), golden, and boss. Later districts add their own demons.
+- Each type has bronze, silver, and gold stickers at 10, 50, and 200 pops.
+- Golden demons: about 2% of notes are drawn golden, with the same timing. Hitting one gives +10 fish and counts toward the golden sticker.
+
+### Badges (Update 1)
+First Song, Full Combo (no miss or stray), All Perfect, 3 stars on every Night City song, Boss Beaten, Boss with No Miss, 10 / 50 / 100 golden demons, Level 10 / 25 / 50, Shopaholic (10 items), Sticker Collector (all Night City stickers at bronze).
+
+### Daily missions (Town Hall, Update 1)
+- 3 missions are picked per local day from a pool. Examples:
+  - Get 20 Perfects.
+  - Play Moonlight Mission.
+  - Reach a 30 combo.
+  - Pop 3 golden demons.
+  - Play on Cat or Hunter.
+  - Finish a hold 10 times.
+  - Earn 2 stars on any song.
+- Rewards are 30–80 fish each.
+- Missions reset at local midnight. There are no streaks and no penalty for skipping days.
+
+### Remix (Radio Station, Update 1)
+- Every day each song gets a new note pattern, using the same audio, generated from a seed of date + song id.
+- Variations: lanes swapped or mirrored, drum fills shifted, and a different selection of notes within the difficulty's spacing rules.
+- Remix plays earn 1.2× fish.
+
+### Later updates
+- **Update 2:** Candy Lane. 3 new songs plus a boss song (via `tools/song-maker`), new store stock, and the Dance Studio, where her cat dances to any song in her current look.
+- **Update 3:** Space Port and the Recording Studio song maker. She taps notes on an 8-step × 4-lane grid, the game plays it back with a synth, and it becomes a playable level.
+- **Update 4:** Spooky Hill and house decorating, with a furniture store and free placement inside her house.
+
+### Not doing
+- 2-player mode.
+- Play-time limit.
