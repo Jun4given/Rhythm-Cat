@@ -4,7 +4,7 @@
   "description": "A four-lane tap-and-hold rhythm game with a cat demon hunter.",
   "start_url": "./",
   "scope": "./",
-  "display": "fullscreen",
+  "display": "standalone",
   "background_color": "#140626",
   "theme_color": "#140626",
   "icons": [
