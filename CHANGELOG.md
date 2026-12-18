@@ -2,6 +2,17 @@
 
 Newest first. Every update gets an entry: version, date, what changed. Keep `VERSION` in `sw.js` in step.
 
+## v3.0 — 2026-12-18 (Update 1: Night City)
+- The menus are now a walkable Night City town with a floating joystick. Buildings: Concert Hall (songs, boss fight, Stage Designer), Town Hall (daily missions), Boutique, Hat Shop, Paint Salon, Gear Shop, Sparkle Shop, Pet Shop, Radio Station (daily remix) and Her House (sticker book, trophy shelf, outfit mirror).
+- Boss fight: Final Boss Night on Hunter, with a boss health bar. First win gives the Shadow Wings outfit and the Boss Beaten badge.
+- Cat levels and XP, with level-locked items and 20 fish per level-up.
+- Pets that follow her in town and cheer during songs.
+- Golden demons (+10 fish), a sticker book and 14 badges.
+- Daily treasure chest at the fountain and 3 daily missions.
+- Candy Lane gate (35 stars and a boss win); shows "coming soon" for now.
+- Version number in the grown-up settings.
+- Old saves keep everything and get catch-up XP from their best scores. Save key is still `rhythmcat.v2`.
+
 ## v2.1 — 2026-12-18
 - Installable offline app: service worker (`sw.js`), web manifest, home-screen icons, local Fredoka fonts.
 - Hosted on GitHub Pages.

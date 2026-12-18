@@ -7,7 +7,7 @@ Single source of truth for how the game works. Update this file whenever a rule 
 - Device: Samsung Galaxy tablet, Chrome, landscape, touch only. Installed from GitHub Pages as an offline app.
 - No ads, no real money, no accounts, nothing leaves the device. Silly-cute, never scary.
 
-## Current game (v2.x)
+## Current game (v3.x)
 
 ### Songs (Night City)
 Five original K-pop-style songs with sung lyrics (see `tools/song-maker/songs_def.py`).
@@ -18,7 +18,7 @@ Five original K-pop-style songs with sung lyrics (see `tools/song-maker/songs_de
 | neon | Neon Claws | 128 | dance |
 | moon | Moonlight Mission | 96 | slow, long holds |
 | shadow | Shadow Pop | 120 | rap verse |
-| boss | Final Boss Night | 136 | hardest; becomes the Night City boss fight in Update 1 |
+| boss | Final Boss Night | 136 | hardest; the Night City boss fight (Hunter only). Plays as a normal song only in Remix |
 
 Each song has two MP3 stems: `songs/<id>-music.mp3` and `songs/<id>-voice.mp3`, played in sync.
 
@@ -59,13 +59,18 @@ Hunter adds chords (two notes at once).
 - Gear: none 0, star wand 400, magic mic 450, sparkle sword 500.
 - Tap effects: stars 0, hearts 200, fish 250, rainbow 300.
 - Stages (song backgrounds): Night City 0, Candy Land 600, Space 700, Spooky Castle 800.
-- She can preview any item on the cat before buying it.
+- Pets: none 0, bunny 300, puppy 350, owl 450, slime buddy 500, baby dragon 700, unicorn 900. One pet at a time.
+- Shadow Wings (outfit): not for sale. Shown in the Boutique with a boss lock; free to wear after her first boss win.
+- Level locks (a lock with the level number; only for buying, never for things she owns): cape 3, hoodie 3, armor 6, star wand 4, magic mic 5, sparkle sword 7, Candy Land 5, Space 8, Spooky Castle 10, bunny 2, puppy 3, owl 5, slime buddy 7, baby dragon 10, unicorn 12. Everything else is unlocked.
+- She can preview any item on the cat before buying it, locked ones included.
 
 ### Grown-up settings
-Opened by holding the gear for 1.5 s. Contains volume, a timing offset (±300 ms), a 12-click tap test, and a two-tap reset of all progress.
+Opened by holding the gear for 1.5 s (in town, and in the Concert Hall and Radio Station song lists). Contains volume, a timing offset (±300 ms), a 12-click tap test, a two-tap reset of all progress (stars, fish, levels, stickers, badges, missions, everything bought), and the version number.
 
 ### Save data
-Stored in localStorage under the key `rhythmcat.v2`: `{fish, best:{song:{diff:{stars,score}}}, owned:["cat:id"], look:{fur,pattern,eyes,band,hat,outfit,gear,fx,stage}, vol, offset}`.
+Stored in localStorage under the key `rhythmcat.v2`: `{fish, best:{song:{diff:{stars,score}}}, owned:["cat:id"], look:{fur,pattern,eyes,band,hat,outfit,gear,fx,stage,pet}, vol, offset}`.
+Added in Update 1 (v3.0), each with a default: `xp` (total), `lvl` (highest level already paid out), `bought` (items bought with fish), `pops:{l0,l1,l2,l3,golden,boss}` (sticker counts), `badges:[id]`, `chestDay` (local date of the last chest), `mis:{day,on,list:[{id,prog,reward,claimed}]}`, `remixBest:{song:{diff:{stars,score}}}`, `bossWins`, and `look.pet` (default `none`).
+A save from before Update 1 gets catch-up XP from its best scores (round(score/100) + 25·stars per song and difficulty), with no level-up fish for those levels, and `bought` starts at the number of items it owns.
 New fields must be added with defaults. Never rename or remove fields.
 
 ---
@@ -81,44 +86,56 @@ The menus become a town the cat walks around in.
 - Her pet follows her around town.
 - Districts open over time: Night City (Update 1), Candy Lane (Update 2), Space Port (Update 3), Spooky Hill (Update 4).
 - Each district is closed off by a gate showing a star count. A gate opens once she has enough total stars and has beaten the previous district's boss.
+- Total stars = her best stars summed over every song and difficulty (normal plays and boss fights, not Remix).
+- Candy Lane gate: 35 stars plus a Night City boss win. Until Update 2 ships, an open gate shows a "coming soon" sign.
+- The title screen stays; Play leads into the town. The old song list and shop menus are replaced by the buildings. On the results screen a town button replaces the shop button.
 - Interiors are simple rooms with a cute animal shopkeeper and shelves. The existing shop UI is reused inside: preview, then buy or equip.
 
 ### Night City buildings (Update 1)
 - **Concert Hall:** pick a song, then a difficulty, then play. The boss fight is here too.
 - **Town Hall:** walking in starts the missions. It shows 3 daily missions with progress bars, and she taps to collect rewards.
-- **Town square fountain:** a daily treasure chest, once per local day. It holds 20–60 fish, or a 10% chance of a random cheap item she doesn't own.
+- **Town square fountain:** a daily treasure chest, once per local day. It holds 20–60 fish, or a 10% chance of a random cheap item she doesn't own. Cheap = costs 150 fish or less, and is not a stage or a pet. If she owns all of them, she gets fish instead. She opens it by walking into it or tapping it.
 - **Boutique:** outfits.
 - **Hat Shop:** hats.
 - **Paint Salon:** fur, patterns, eyes, headbands.
 - **Gear Shop:** gear.
 - **Sparkle Shop:** tap effects.
 - **Stage Designer** (counter inside the Concert Hall): stages.
-- **Pet Shop** (new): pets follow her in town and sit beside her cat during songs, cheering on hits. Pets: bunny 300, puppy 350, owl 450, slime buddy (a friendly demon) 500, baby dragon 700, unicorn 900. No tigers.
+- **Pet Shop** (new): pets follow her in town and sit beside her cat during songs, cheering on hits. Pets: bunny 300, puppy 350, owl 450, slime buddy (a friendly demon) 500, baby dragon 700, unicorn 900. No tigers. One pet at a time, with a "no pet" option.
 - **Radio Station:** daily remix (see below).
 - **Her House:** sticker book, trophy shelf (badges), and an outfit mirror where she can equip anything she owns.
+- Shopkeepers: Boutique bunny, Hat Shop raccoon, Paint Salon frog, Gear Shop bear, Sparkle Shop mouse, Pet Shop panda, Stage Designer penguin, Town Hall owl.
 
 ### Boss fights (Update 1)
-- Night City's boss is Final Boss Night. A big boss demon sits above the lanes with a health bar.
+- Night City's boss is Final Boss Night, on Hunter only (no difficulty choice). In the Concert Hall it is the boss tile; tapping it starts the fight. A big boss demon sits above the lanes with a health bar.
+- Boss health = 55% of the score of a perfect run on Hunter (every note Perfect and every hold finished, with combo multipliers).
+- The fight's stars and best score are saved like a normal song and count toward gates and badges.
 - Every hit drains health in proportion to the points earned. On a miss, the boss laughs.
-- She wins if the boss's health reaches 0 by the end of the song. Losing still pays out fish, with a "try again" message.
+- She wins if the boss's health reaches 0 by the end of the song. Losing still pays out fish (the normal formula), with a "try again" message.
 - First win: a badge, an exclusive item (Shadow Wings outfit), and the Candy Lane gate requirement is met.
 
 ### Cat levels (Update 1)
 - XP per song = round(score / 100) + 25·stars.
 - Level n needs 100 + 40·(n−1) XP. Levels go up to 50.
 - Each level-up gives 20 fish.
-- Some shop items need a minimum level, shown as a lock with the level number.
+- Some shop items need a minimum level, shown as a lock with the level number (see Shop items).
+- XP is earned from every finished play: normal songs, boss fights and Remix.
 
 ### Sticker book (Update 1)
 - Demon types: one per lane color (4), golden, and boss. Later districts add their own demons.
 - Each type has bronze, silver, and gold stickers at 10, 50, and 200 pops.
-- Golden demons: about 2% of notes are drawn golden, with the same timing. Hitting one gives +10 fish and counts toward the golden sticker.
+- Golden demons: about 2% of notes are drawn golden, with the same timing, chosen at random each play. Hitting one gives +10 fish and counts toward the golden sticker.
+- A pop is any Perfect, Great or Good. A golden demon counts only toward the golden sticker. During a boss fight every hit counts toward the boss sticker and also toward its lane's sticker.
+- Pops count even if she quits a song partway.
 
 ### Badges (Update 1)
 First Song, Full Combo (no miss or stray), All Perfect, 3 stars on every Night City song, Boss Beaten, Boss with No Miss, 10 / 50 / 100 golden demons, Level 10 / 25 / 50, Shopaholic (10 items), Sticker Collector (all Night City stickers at bronze).
+- Badges give no fish.
+- All Perfect: every note Perfect and no stray taps. 3 stars on every Night City song: 3 stars on each song at any difficulty (Remix doesn't count). Boss with No Miss: win with no misses and no early hold releases; stray taps are allowed. Shopaholic: 10 items bought with fish (free items and gifts don't count).
+- Saves from before Update 1 get the badges their progress already earns (for example First Song).
 
 ### Daily missions (Town Hall, Update 1)
-- 3 missions are picked per local day from a pool. Examples:
+- 3 missions are picked per local day from this pool:
   - Get 20 Perfects.
   - Play Moonlight Mission.
   - Reach a 30 combo.
@@ -126,13 +143,17 @@ First Song, Full Combo (no miss or stray), All Perfect, 3 stars on every Night C
   - Play on Cat or Hunter.
   - Finish a hold 10 times.
   - Earn 2 stars on any song.
-- Rewards are 30–80 fish each.
+- Rewards are 30–80 fish each, in steps of 10.
+- Missions start the first time she walks into the Town Hall. Normal songs, boss fights and Remix all count. Perfects, finished holds and golden demons count even if she quits a song; the others need a finished song.
 - Missions reset at local midnight. There are no streaks and no penalty for skipping days.
 
 ### Remix (Radio Station, Update 1)
 - Every day each song gets a new note pattern, using the same audio, generated from a seed of date + song id.
 - Variations: lanes swapped or mirrored, drum fills shifted, and a different selection of notes within the difficulty's spacing rules.
-- Remix plays earn 1.2× fish.
+- Remix plays earn 1.2× fish (all fish from that play, golden demons included). Level-up fish are not multiplied.
+- All 5 songs are in the Radio Station, with Final Boss Night as a normal song (no boss). She picks a difficulty as usual.
+- Remix stars and best scores are kept separately (`remixBest`). They don't count toward gates or the 3-star badge, but Remix plays give XP and count for missions, stickers and badges. The first-clear bonus applies once per Remix song and difficulty.
+- How a remix is built: notes come from all three of the song's charts; a seeded random weight picks among them using the difficulty's minimum gap and hold rules; about 15% of drum notes are dropped; the lanes are swapped or mirrored with one of 6 patterns; Hunter keeps its chords.
 
 ### Later updates
 - **Update 2:** Candy Lane. 3 new songs plus a boss song (via `tools/song-maker`), new store stock, and the Dance Studio, where her cat dances to any song in her current look.
