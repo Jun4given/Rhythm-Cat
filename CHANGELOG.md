@@ -2,6 +2,10 @@
 
 Newest first. Every update gets an entry: version, date, what changed. Keep `VERSION` in `sw.js` in step.
 
+## v3.0.1 — 2026-12-18
+- Fix: installed apps could keep the old game after an update, because the update copied files from the browser's short-term cache. Updates now always download fresh files.
+- The app reloads itself once when an update arrives (never during a song), so opening it once while online is enough.
+
 ## v3.0 — 2026-12-18 (Update 1: Night City)
 - The menus are now a walkable Night City town with a floating joystick. Buildings: Concert Hall (songs, boss fight, Stage Designer), Town Hall (daily missions), Boutique, Hat Shop, Paint Salon, Gear Shop, Sparkle Shop, Pet Shop, Radio Station (daily remix) and Her House (sticker book, trophy shelf, outfit mirror).
 - Boss fight: Final Boss Night on Hunter, with a boss health bar. First win gives the Shadow Wings outfit and the Boss Beaten badge.

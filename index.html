@@ -1188,7 +1188,12 @@ window.__rc={SONGS,startGame,get game(){return game;},tapLane,songT,show,finish,
 }
 </script>
 <script>
-if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if('serviceWorker' in navigator){
+  // When an update takes over, reload once so the new version shows, but never during a song.
+  const hadSW=!!navigator.serviceWorker.controller;let reloading=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadSW||reloading)return;
+    (function tryReload(){const s=window.__rc&&__rc.screen;if(s==='play'||s==='pause'||s==='results'){setTimeout(tryReload,2000);return;}reloading=true;location.reload();})();});
+  addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
 </script>
 </body>
 </html>

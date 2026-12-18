@@ -1,5 +1,5 @@
 // Bump VERSION whenever any file changes so players get the update.
-const VERSION = 'rhythm-cat-v3.0';
+const VERSION = 'rhythm-cat-v3.0.1';
 const SONGS = ['pawsup', 'neon', 'moon', 'shadow', 'boss'];
 const FILES = [
   './',
@@ -16,7 +16,8 @@ const FILES = [
 ];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
+  // cache: 'reload' skips the browser's HTTP cache so an update never stores old files under the new version.
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
