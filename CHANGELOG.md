@@ -2,6 +2,11 @@
 
 Newest first. Every update gets an entry: version, date, what changed. Keep `VERSION` in `sw.js` in step.
 
+## v3.2.0 — 2026-12-19
+- Easier levels are slower and bigger. Notes fall in 3.0 s on Kitten (was 2.3) and 2.2 s on Cat (was 1.8); Hunter is unchanged at 1.45 s.
+- Lanes take up 76% of the screen width on Kitten and 70% on Cat (Hunter stays at 64%), so tap areas are wider.
+- Notes and paw pads are bigger on Kitten and Cat.
+
 ## v3.1.0 — 2026-12-19
 - New song in the Concert Hall: **Golden Anthem** (128 BPM, about 85 s), made outside the game and imported. It sits before the boss song.
 - New song importer `tools/song-maker/import_song.py`. It takes a finished MP3, splits vocals from music, finds the beat, detects sung notes and drum hits, and builds the Kitten, Cat and Hunter charts.

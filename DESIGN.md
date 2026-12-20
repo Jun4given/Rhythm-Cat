@@ -31,11 +31,13 @@ Each song has two MP3 stems: `songs/<id>-music.mp3` and `songs/<id>-voice.mp3`, 
 
 ### Difficulty
 
-| | Perfect | Great | Good | Penalty multiplier | Fall time |
-|---|---|---|---|---|---|
-| Kitten | ±70 ms | ±120 ms | ±180 ms | 0.5 | 2.3 s |
-| Cat | ±50 ms | ±90 ms | ±140 ms | 1 | 1.8 s |
-| Hunter | ±40 ms | ±75 ms | ±115 ms | 1 | 1.45 s |
+| | Perfect | Great | Good | Penalty multiplier | Fall time | Lane area | Note and pad size |
+|---|---|---|---|---|---|---|---|
+| Kitten | ±70 ms | ±120 ms | ±180 ms | 0.5 | 3.0 s | 76% of width | biggest |
+| Cat | ±50 ms | ±90 ms | ±140 ms | 1 | 2.2 s | 70% | medium |
+| Hunter | ±40 ms | ±75 ms | ±115 ms | 1 | 1.45 s | 64% | standard |
+
+The whole lane is the tap area, so wider lanes mean bigger targets. Longer fall times also spread the notes further apart on screen.
 
 Hunter adds chords (two notes at once).
 
