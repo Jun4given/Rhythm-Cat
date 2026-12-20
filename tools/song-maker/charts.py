@@ -4,7 +4,9 @@ P = dict(kitten=dict(gap=.55, hb=1.5, hs=.8, drums='inst_k'),
          cat=dict(gap=.30, hb=1.0, hs=.45, drums='inst_kc_fill'),
          hunter=dict(gap=.20, hb=1.0, hs=.45, drums='all', chords=True))
 def build(song, ev, d):
-    p = P[d]; spb = 60 / song['bpm']; bar = 4 * spb
+    p = P[d]; spb = 60 / song['bpm']; bar = 4 * spb; g0 = ev.get('grid0', 0)  # time of the first downbeat
+    downs = ev.get('downbeats')
+    is_down = (lambda t: any(abs(t - d) < 2e-3 for d in downs)) if downs else (lambda t: abs(((t - g0) / bar) - round((t - g0) / bar)) < 1e-3)
     secs = ev['sections']
     def sec_at(t):
         s = secs[0][1]
@@ -20,7 +22,7 @@ def build(song, ev, d):
     inst = ('intro', 'drop', 'outro')
     for kind, key in ((2, 'kick'), (3, 'clap')):
         for T, s in ev[key]:
-            down = abs((T / bar) - round(T / bar)) < 1e-3
+            down = is_down(T)
             ok = False
             if p['drums'] == 'inst_k': ok = kind == 2 and s in inst and not near_vocal(T, .5)
             elif p['drums'] == 'inst_kc_fill': ok = (s in inst and not near_vocal(T, .3)) or (kind == 3 and not near_vocal(T, .7))
@@ -54,9 +56,11 @@ def build(song, ev, d):
     for c in mel:
         lo, hi = span[c['m']]; k = seen.get(c['m'], 0); seen[c['m']] = k + 1; c['lane'] = lo + k % (hi - lo + 1)
     prev = None
+    flip = 0
     for c in sel:
-        if c['k'] == 2: c['lane'] = 0
-        if c['k'] == 3: c['lane'] = 3
+        if c['k'] in (2, 3) and ev.get('balance_drums'): flip ^= 1  # imported songs: drums alternate between two lanes
+        if c['k'] == 2: c['lane'] = flip if ev.get('balance_drums') else 0
+        if c['k'] == 3: c['lane'] = 3 - flip if ev.get('balance_drums') else 3
         if c['k'] in (2, 3) and prev is not None and prev['lane'] == c['lane'] and c['t'] - prev['t'] < .35:
             c['lane'] = 1 if c['lane'] == 0 else 2
         prev = c
@@ -65,16 +69,20 @@ def build(song, ev, d):
         kicks = set(round(T, 2) for T, s in ev['kick'] if s in ('chorus', 'drop'))
         extra = []
         for c in sel:
-            if c['k'] == 0 and not c['te'] and round(c['t'], 2) in kicks and abs((c['t'] / bar) - round(c['t'] / bar)) < 1e-3:
+            if c['k'] == 0 and not c['te'] and round(c['t'], 2) in kicks and is_down(c['t']):
                 extra.append([round(c['t'], 3), 0 if c['lane'] >= 2 else 3, 0, 2, 0])
         out += extra; out.sort()
     return out
-res = []
-for s in SONGS:
-    ev = json.load(open(f'out/{s["id"]}-events.json'))
-    entry = dict(id=s['id'], name=s['name'], color=s['color'], icon=s['icon'], bpm=s['bpm'], length=ev['length'],
-                 sections=ev['sections'], charts={d: build(s, ev, d) for d in P})
-    res.append(entry)
-    print(s['id'].ljust(7), {d: (len(c), sum(1 for n in c if n[2]), [sum(1 for n in c if n[1] == l) for l in range(4)]) for d, c in entry['charts'].items()})
-json.dump(res, open('out/songs.json', 'w'), separators=(',', ':'))
-print('bytes', len(open('out/songs.json').read()))
+def main():
+    res = []
+    for s in SONGS:
+        ev = json.load(open(f'out/{s["id"]}-events.json'))
+        entry = dict(id=s['id'], name=s['name'], color=s['color'], icon=s['icon'], bpm=s['bpm'], length=ev['length'],
+                     sections=ev['sections'], charts={d: build(s, ev, d) for d in P})
+        res.append(entry)
+        print(s['id'].ljust(7), {d: (len(c), sum(1 for n in c if n[2]), [sum(1 for n in c if n[1] == l) for l in range(4)]) for d, c in entry['charts'].items()})
+    json.dump(res, open('out/songs.json', 'w'), separators=(',', ':'))
+    print('bytes', len(open('out/songs.json').read()))
+
+if __name__ == '__main__':
+    main()

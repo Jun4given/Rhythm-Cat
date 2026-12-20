@@ -1,6 +1,6 @@
 // Bump VERSION whenever any file changes so players get the update.
-const VERSION = 'rhythm-cat-v3.0.1';
-const SONGS = ['pawsup', 'neon', 'moon', 'shadow', 'boss'];
+const VERSION = 'rhythm-cat-v3.1.0';
+const SONGS = ['pawsup', 'neon', 'moon', 'shadow', 'boss', 'golden'];
 const FILES = [
   './',
   'index.html',

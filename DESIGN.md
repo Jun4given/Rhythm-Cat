@@ -20,6 +20,8 @@ Five original K-pop-style songs with sung lyrics (see `tools/song-maker/songs_de
 | shadow | Shadow Pop | 120 | rap verse |
 | boss | Final Boss Night | 136 | hardest; the Night City boss fight (Hunter only). Plays as a normal song only in Remix |
 
+Songs come two ways: made by `tools/song-maker` (synth + sung vocals), or imported from a finished MP3 with `tools/song-maker/import_song.py`. That script splits vocals from music, finds the beat grid, detects sung notes and drum hits, and builds the charts.
+
 Each song has two MP3 stems: `songs/<id>-music.mp3` and `songs/<id>-voice.mp3`, played in sync.
 
 ### Play

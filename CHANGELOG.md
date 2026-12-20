@@ -2,6 +2,12 @@
 
 Newest first. Every update gets an entry: version, date, what changed. Keep `VERSION` in `sw.js` in step.
 
+## v3.1.0 — 2026-12-19
+- New song in the Concert Hall: **Golden Anthem** (128 BPM, about 85 s), made outside the game and imported. It sits before the boss song.
+- New song importer `tools/song-maker/import_song.py`. It takes a finished MP3, splits vocals from music, finds the beat, detects sung notes and drum hits, and builds the Kitten, Cat and Hunter charts.
+- Imported songs alternate drum notes between two lanes to keep the lanes balanced.
+- Sun icon for the song tile.
+
 ## v3.0.1 — 2026-12-18
 - Fix: installed apps could keep the old game after an update, because the update copied files from the browser's short-term cache. Updates now always download fresh files.
 - The app reloads itself once when an update arrives (never during a song), so opening it once while online is enough.

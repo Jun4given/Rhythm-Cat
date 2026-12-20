@@ -6,7 +6,7 @@ A rhythm game for a 6-year-old on a Samsung Galaxy tablet (Chrome, landscape, to
 - `index.html`: the whole game: canvas drawing, Web Audio, UI. The `const SONGS=[...]` line holds song data and charts; it is written by `tools/song-maker/build_songs.sh`.
 - `songs/<id>-music.mp3`, `songs/<id>-voice.mp3`: audio stems, played in sync.
 - `sw.js`: offline cache. `manifest.webmanifest` and `icons/`: install metadata. `fonts/`: local Fredoka.
-- `tools/song-maker/`: makes new songs (see its README).
+- `tools/song-maker/`: makes new songs, or imports finished MP3s with `import_song.py` (see its README).
 - Splitting the game into more files is fine if it stays readable. Every new file must be added to `FILES` in `sw.js`.
 
 ## Rules (always)

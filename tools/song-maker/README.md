@@ -23,3 +23,13 @@ Makes the original songs: synth backing track, sung vocals, and the note charts.
 - Long silences are split into 8-second chunks (MBROLA fails on phonemes over ~32 s).
 - Each song: ~65–90 s. Structure: intro 4, verse 8, pre 4, chorus 8, drop 4, chorus 8, outro 2 bars.
 - Rendering one song takes ~30 s.
+
+## Importing a finished song (MP3 from another music tool)
+    pip install librosa audio-separator audioread onnxruntime
+    python3 import_song.py song.mp3 --id golden --name "Golden Anthem" --color "#ffb800" --icon sun
+- Splits vocals and music with the UVR-MDX-NET-Inst_HQ_3 model (downloads once from GitHub, about 2 minutes per song).
+- Finds a steady tempo from the kick drum, with small per-window nudges. It prints `grid_jumps` so you can spot problems.
+- Detects sung notes (onsets and pitch) and drum hits snapped to the grid, labels sections, and builds the charts.
+- Writes `songs/<id>-music.mp3` and `songs/<id>-voice.mp3`, saves its analysis to `imported/<id>.json`, and adds the song to `index.html` before the boss song.
+- Afterwards: add the id to `SONGS` in `sw.js`, bump `VERSION`, and add an icon to `ICON` in `index.html` if it's a new one.
+- Songs must be original. Steady tempo works best.
