@@ -2,6 +2,16 @@
 
 Newest first. Every update gets an entry: version, date, what changed. Keep `VERSION` in `sw.js` in step.
 
+## v3.6.0 — 2026-12-29
+- Over 90 new things to buy across every shop: new outfits (tutu, overalls, raincoat, pajamas, princess gown, hero suit), hats (flower crown, bunny ears, party hat, top hat, beanie, tiara), gear (guitar, paintbrush, balloon, umbrella, lollipop, tambourine), fur, patterns, eyes, headbands, tap effects, pets (hamster, kitten, turtle, penguin, fox, axolotl) and stages (Beach, Under the Sea, Rainbow Clouds).
+- New slots: shoes in the Boutique and glasses in the Hat Shop.
+- Colors: every outfit, shoe, hat, pair of glasses and gear item comes in 6 colors, picked with color dots in the shop. The first color comes with the item; extra colors cost a third of its price.
+- Decorations in the Boutique: stars, hearts, stripes, dots and sparkles, printed on any outfit.
+- New today: each shop has a star tab with 2 items at 20% off that change every day.
+- Christmas items from Dec 1 to Jan 6: Santa hat, elf hat, reindeer antlers, Christmas sweater, Santa suit, elf outfit, snow boots, candy-cane staff, jingle bells, snowflake taps, reindeer and snowman pets, and a Snowy Village stage. Anything bought stays hers all year.
+- Shop pictures no longer catch the cat mid-blink, so eye colors show in the Paint Salon.
+- New save fields `cols`, `tint`, `deals` and `look.shoes`, `look.glasses`, `look.deco`, all with defaults; everything she owns keeps its original color. Save key is still `rhythmcat.v2`. New file `items.js`.
+
 ## v3.5.0 — 2026-12-29
 - New town look, made in Blender: every building, tree, lamp and the fountain is a rendered 3D model, each shop with its own shape (a giant wizard hat for the Hat Shop, a dog-house Pet Shop, a clock tower on the Town Hall, a pink gem on the Sparkle Shop and more). New streets, crosswalks, lawn and plaza with lamp light, and a starry sky with a moon and a skyline.
 - The town comes alive: twinkling stars, glowing windows, chasing marquee bulbs, a blinking radio antenna. Walking up to a door makes it glow and the building bounce, and the shopkeeper waves from the doorway.

@@ -58,19 +58,40 @@ Since v3.3.0 every difficulty plays one step easier and keeps its name: Hunter p
 - Fish earned = round(score / 400) + 15·stars, plus 30 for the first time she gets at least 1 star on that song and difficulty. Fish never decrease except when she buys something.
 
 ### Shop items (current)
-- Fur: cream 0, orange 50, gray 50, pink 50, lavender 60, mint 80, gold 120, black (Midnight) 150.
-- Pattern: none 0, stripes 150, tuxedo 150, spots 150, calico 200.
-- Eyes: violet 0, blue 50, green 50, amber 80, hearts 150.
-- Headband: pink 0, cyan 50, gold 50, purple 50, rainbow 200.
-- Hat: none 0, bow 120, headphones 180, witch 200, ninja mask 220, crown 250.
-- Outfit: none 0, cape 300, hoodie 300, armor 450.
-- Gear: none 0, star wand 400, magic mic 450, sparkle sword 500.
-- Tap effects: stars 0, hearts 200, fish 250, rainbow 300.
-- Stages (song backgrounds): Night City 0, Candy Land 600, Space 700, Spooky Castle 800.
-- Pets: none 0, bunny 300, puppy 350, owl 450, slime buddy 500, baby dragon 700, unicorn 900. One pet at a time.
+Items marked 🎄 are Christmas items (see below).
+- Fur: cream 0, orange 50, gray 50, pink 50, lavender 60, mint 80, gold 120, black (Midnight) 150, sky blue 80, peach 80, galaxy 250, rainbow 300.
+- Pattern: none 0, stripes 150, tuxedo 150, spots 150, calico 200, tabby 150, hearts 200, stars 200.
+- Eyes: violet 0, blue 50, green 50, amber 80, hearts 150, star 150, sparkle 180.
+- Headband: pink 0, cyan 50, gold 50, purple 50, rainbow 200, green 50, white 50, polka dot 120.
+- Hat: none 0, bow 120, headphones 180, witch 200, ninja mask 220, crown 250, flower crown 200, bunny ears 180, party hat 150, top hat 250, beanie 150, tiara 300, 🎄 Santa hat 200, 🎄 elf hat 200, 🎄 reindeer antlers 250.
+- Glasses (since v3.6.0): none 0, sunglasses 150, round 150, heart 200, star 220.
+- Outfit: none 0, cape 300, hoodie 300, armor 450, tutu 350, overalls 300, raincoat 350, pajamas 300, princess gown 600, hero suit 500, 🎄 Christmas sweater 400, 🎄 Santa suit 500, 🎄 elf outfit 450.
+- Shoes (since v3.6.0): none 0, sneakers 150, rain boots 180, ballet slippers 200, light-up shoes 300, roller skates 300, 🎄 snow boots 200.
+- Decorations (since v3.6.0): none 0, stripes 100, dots 100, stars 120, hearts 120, sparkles 150. A decoration is a pattern printed on whatever outfit she wears; bought once, it works on every outfit. With no outfit it shows nothing (the shop previews it on a hoodie).
+- Gear: none 0, star wand 400, magic mic 450, sparkle sword 500, guitar 600, paintbrush 400, balloon 400, umbrella 450, lollipop 400, tambourine 500, 🎄 candy-cane staff 500, 🎄 jingle bells 450.
+- Tap effects: stars 0, hearts 200, fish 250, rainbow 300, bubbles 250, music notes 250, flowers 300, confetti 300, butterflies 350, 🎄 snowflakes 300.
+- Stages (song backgrounds): Night City 0, Candy Land 600, Space 700, Spooky Castle 800, Beach 700, Under the Sea 800, Rainbow Clouds 900, 🎄 Snowy Village 800.
+- Pets: none 0, bunny 300, puppy 350, owl 450, slime buddy 500, baby dragon 700, unicorn 900, hamster 400, kitten 500, turtle 550, penguin 650, fox 800, axolotl 1000, 🎄 reindeer 750, 🎄 snowman 600. One pet at a time.
 - Shadow Wings (outfit): not for sale. Shown in the Boutique with a boss lock; free to wear after her first boss win.
-- Level locks (a lock with the level number; only for buying, never for things she owns): cape 3, hoodie 3, armor 6, star wand 4, magic mic 5, sparkle sword 7, Candy Land 5, Space 8, Spooky Castle 10, bunny 2, puppy 3, owl 5, slime buddy 7, baby dragon 10, unicorn 12. Everything else is unlocked.
+- Level locks (a lock with the level number; only for buying, never for things she owns): cape 3, hoodie 3, armor 6, star wand 4, magic mic 5, sparkle sword 7, Candy Land 5, Space 8, Spooky Castle 10, Beach 4, Under the Sea 7, Rainbow Clouds 12, Snowy Village 3, bunny 2, puppy 3, owl 5, slime buddy 7, baby dragon 10, unicorn 12, hamster 2, kitten 4, turtle 6, penguin 8, fox 11, axolotl 14, snowman 2, reindeer 3. Everything else is unlocked.
 - She can preview any item on the cat before buying it, locked ones included.
+
+### Colors (since v3.6.0)
+- Every outfit (Shadow Wings included), shoe, hat, pair of glasses and gear item comes in 6 colors: its original color plus 5 more, shown as 64 px color dots at the top left of the shop when she looks at the item. The color sets are in `ITEMPAL` in `items.js`.
+- Buying an item buys it in the color she has picked (the original color if she picked none). Each extra color for an item she owns costs a third of the item's price, rounded to 10, at least 40 fish. Owned colors are free to switch; an unowned color shows a small fish on its dot.
+- Items she owned before v3.6.0, got from a chest or got for free own their original color.
+- Extra colors count as fish spent in the stats, but not as items bought (for the Shopaholic badge).
+- Fur, patterns, eyes, headbands, tap effects, stages and pets have no color dots (their colors are separate items).
+- The mirror in her house shows only the colors she owns.
+
+### New today (since v3.6.0)
+- Each shop (not the house mirror) has a sparkly star tab, first in the tab row, with 2 items at 20% off (rounded to 10). The 2 are picked per shop and per local day from items she can buy now: not owned, not level-locked, not the boss item, and Christmas items only in season. They are stored for the day, so buying one does not bring a new one; the tab disappears when nothing is left to pick.
+- Shops still open on their full item list; there a deal shows the old price struck out, a pink frame and a star.
+
+### Christmas items (since v3.6.0)
+- In season from Dec 1 to Jan 6 (tablet's local date), every year. In season they are listed first in their tab, with a red-and-green tile and a snowflake.
+- Out of season they are hidden unless she owns them. Anything she bought stays hers and wearable all year.
+- The daily chest never gives a Christmas item.
 
 ### Grown-up settings
 Opened by holding the gear for 1.5 s (in town, and in the Concert Hall and Radio Station song lists). Contains volume, a timing offset (±300 ms), a 12-click tap test, a timing check (the median early/late of her last 40–300 hits, shown when there are at least 40; when it is 15 ms or more off, a Fix timing button adds it to the offset and starts measuring again), a Stats button (the stats hub below), a two-tap reset of all progress (stars, fish, levels, stickers, badges, missions, everything bought), and the version number.
@@ -80,6 +101,7 @@ Stored in localStorage under the key `rhythmcat.v2`: `{fish, best:{song:{diff:{s
 Added in Update 1 (v3.0), each with a default: `xp` (total), `lvl` (highest level already paid out), `bought` (items bought with fish), `pops:{l0,l1,l2,l3,golden,boss}` (sticker counts), `badges:[id]`, `chestDay` (local date of the last chest), `mis:{day,on,list:[{id,prog,reward,claimed}]}`, `remixBest:{song:{diff:{stars,score}}}`, `bossWins`, and `look.pet` (default `none`).
 Added in v3.4.0, with a default: `stats:{seen, since, songs:{id:{rx, kitten|cat|hunter:{p,f,q,h,t,s}}}, days:{YYYY-MM-DD:{sec,ses,pl,d:[k,c,h],sf,sp,lv,st}} (last 60 days), bld:{id:{n,sec}}, lane:{h:[4],m:[4]}, tim:[ms] (last 300 hits), fin, fout, wear:{"cat:id":plays}, boss:{t,w}, mis, chest, retry, dizzy, quit}`.
 A save from before Update 1 gets catch-up XP from its best scores (round(score/100) + 25·stars per song and difficulty), with no level-up fish for those levels, and `bought` starts at the number of items it owns.
+Added in v3.6.0, with a default: `look.shoes`, `look.glasses`, `look.deco` (each `none`), `cols:["cat:id:color"]` (colors bought; an owned item with no entry here owns its original color `base`), `tint:{cat:{id:color}}` (the color each item is worn in; missing = `base`), `deals:{day, picks:{building:["cat:id"]}}` (today's New today picks).
 New fields must be added with defaults. Never rename or remove fields.
 
 ---
@@ -105,9 +127,9 @@ The menus become a town the cat walks around in.
 ### Night City buildings (Update 1)
 - **Concert Hall:** pick a song, then a difficulty, then play. The boss fight is here too.
 - **Town Hall:** walking in starts the missions. It shows 3 daily missions with progress bars, and she taps to collect rewards.
-- **Town square fountain:** a daily treasure chest, once per local day. It holds 20–60 fish, or a 10% chance of a random cheap item she doesn't own. Cheap = costs 150 fish or less, and is not a stage or a pet. If she owns all of them, she gets fish instead. She opens it by walking into it or tapping it.
-- **Boutique:** outfits.
-- **Hat Shop:** hats.
+- **Town square fountain:** a daily treasure chest, once per local day. It holds 20–60 fish, or a 10% chance of a random cheap item she doesn't own. Cheap = costs 150 fish or less, and is not a stage, a pet or a Christmas item. If she owns all of them, she gets fish instead. She opens it by walking into it or tapping it.
+- **Boutique:** outfits, shoes and decorations.
+- **Hat Shop:** hats and glasses.
 - **Paint Salon:** fur, patterns, eyes, headbands.
 - **Gear Shop:** gear.
 - **Sparkle Shop:** tap effects.
