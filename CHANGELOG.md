@@ -2,6 +2,13 @@
 
 Newest first. Every update gets an entry: version, date, what changed. Keep `VERSION` in `sw.js` in step.
 
+## v3.3.0 — 2026-12-29
+- Three new songs in the Concert Hall and Radio Station: Stand Tall, Midnight Dancer and This Is My Sound. They play as one finished mix, so a miss dips the whole song instead of the singing. Charts come from the new `tools/song-maker/import_mix.py`.
+- Every difficulty is one step easier and keeps its name: Hunter plays like the old Cat, Cat like the old Kitten, and Kitten is a new, sparser chart with wider timing and slower notes.
+- Boss fight easier: half the boss health, and the fight uses the easier Hunter.
+- The "3 stars on every Night City song" badge still needs only the first five songs.
+- Saved stars, fish and items are kept (save key `rhythmcat.v2`).
+
 ## v3.2.0 — 2026-12-19
 - Easier levels are slower and bigger. Notes fall in 3.0 s on Kitten (was 2.3) and 2.2 s on Cat (was 1.8); Hunter is unchanged at 1.45 s.
 - Lanes take up 76% of the screen width on Kitten and 70% on Cat (Hunter stays at 64%), so tap areas are wider.

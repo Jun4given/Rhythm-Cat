@@ -1,6 +1,7 @@
 // Bump VERSION whenever any file changes so players get the update.
-const VERSION = 'rhythm-cat-v3.2.0';
+const VERSION = 'rhythm-cat-v3.3.0';
 const SONGS = ['pawsup', 'neon', 'moon', 'shadow', 'boss', 'golden'];
+const MIXES = ['standtall', 'dancer', 'mysound']; // one mixed file each, no voice stem
 const FILES = [
   './',
   'index.html',
@@ -13,6 +14,7 @@ const FILES = [
   'fonts/fredoka-latin-ext-500-normal.woff2',
   'fonts/fredoka-latin-ext-700-normal.woff2',
   ...SONGS.flatMap(s => [`songs/${s}-music.mp3`, `songs/${s}-voice.mp3`]),
+  ...MIXES.map(s => `songs/${s}.mp3`),
 ];
 
 self.addEventListener('install', e => {

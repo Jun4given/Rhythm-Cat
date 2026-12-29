@@ -33,3 +33,11 @@ Makes the original songs: synth backing track, sung vocals, and the note charts.
 - Writes `songs/<id>-music.mp3` and `songs/<id>-voice.mp3`, saves its analysis to `imported/<id>.json`, and adds the song to `index.html` before the boss song.
 - Afterwards: add the id to `SONGS` in `sw.js`, bump `VERSION`, and add an icon to `ICON` in `index.html` if it's a new one.
 - Songs must be original. Steady tempo works best.
+
+## Importing a finished mix without splitting
+    pip install librosa
+    python3 import_mix.py            (all songs in mixes_def.py, or name ids to redo only those)
+- For songs that should play as one file, `songs/<id>.mp3`. A miss then dips the whole song.
+- Fits a constant beat grid, finds kicks, claps and sung notes in the mix, labels sections, and builds the charts.
+- Saves its analysis to `imported/<id>.json` and adds or replaces the song in `index.html` before the boss song.
+- Afterwards: add the id to `MIXES` in `sw.js`, bump `VERSION`, and add an icon to `ICON` if it's new.

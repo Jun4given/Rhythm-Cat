@@ -10,7 +10,7 @@ Single source of truth for how the game works. Update this file whenever a rule 
 ## Current game (v3.x)
 
 ### Songs (Night City)
-Five original K-pop-style songs with sung lyrics (see `tools/song-maker/songs_def.py`).
+Nine original songs with sung lyrics. Five were made with `tools/song-maker` (see `songs_def.py`); the rest were made outside the game and imported.
 
 | id | Name | BPM | Notes |
 |---|---|---|---|
@@ -18,11 +18,15 @@ Five original K-pop-style songs with sung lyrics (see `tools/song-maker/songs_de
 | neon | Neon Claws | 128 | dance |
 | moon | Moonlight Mission | 96 | slow, long holds |
 | shadow | Shadow Pop | 120 | rap verse |
+| golden | Golden Anthem | 128 | imported with stems (v3.1.0) |
+| standtall | Stand Tall | 138 | finished mix (v3.3.0) |
+| dancer | Midnight Dancer | 117 | finished mix (v3.3.0) |
+| mysound | This Is My Sound | 148 | finished mix (v3.3.0), the longest (2 min) |
 | boss | Final Boss Night | 136 | hardest; the Night City boss fight (Hunter only). Plays as a normal song only in Remix |
 
-Songs come two ways: made by `tools/song-maker` (synth + sung vocals), or imported from a finished MP3 with `tools/song-maker/import_song.py`. That script splits vocals from music, finds the beat grid, detects sung notes and drum hits, and builds the charts.
+Songs come two ways: made by `tools/song-maker` (synth + sung vocals), or imported from a finished MP3 with `tools/song-maker/import_song.py`. That script splits vocals from music, finds the beat grid, detects sung notes and drum hits, and builds the charts. Finished mixes can also be added without splitting, with `tools/song-maker/import_mix.py` (songs listed in `mixes_def.py`).
 
-Each song has two MP3 stems: `songs/<id>-music.mp3` and `songs/<id>-voice.mp3`, played in sync.
+Most songs have two MP3 stems: `songs/<id>-music.mp3` and `songs/<id>-voice.mp3`, played in sync. Finished mixes are one file, `songs/<id>.mp3`, marked `"mix":1` in the song data. Imported songs sit before the boss song in the Concert Hall and Radio Station.
 
 ### Play
 - 4 lanes. Cartoon shadow demons fall to paw pads at the hit line. Tap notes and hold notes (glowing beams).
@@ -33,20 +37,20 @@ Each song has two MP3 stems: `songs/<id>-music.mp3` and `songs/<id>-voice.mp3`, 
 
 | | Perfect | Great | Good | Penalty multiplier | Fall time | Lane area | Note and pad size |
 |---|---|---|---|---|---|---|---|
-| Kitten | ±70 ms | ±120 ms | ±180 ms | 0.5 | 3.0 s | 76% of width | biggest |
-| Cat | ±50 ms | ±90 ms | ±140 ms | 1 | 2.2 s | 70% | medium |
-| Hunter | ±40 ms | ±75 ms | ±115 ms | 1 | 1.45 s | 64% | standard |
+| Kitten | ±90 ms | ±150 ms | ±220 ms | 0.2 | 3.4 s | 76% of width | biggest |
+| Cat | ±70 ms | ±120 ms | ±180 ms | 0.5 | 3.0 s | 76% | big |
+| Hunter | ±50 ms | ±90 ms | ±140 ms | 1 | 2.2 s | 70% | medium |
 
 The whole lane is the tap area, so wider lanes mean bigger targets. Longer fall times also spread the notes further apart on screen.
 
-Hunter adds chords (two notes at once).
+Since v3.3.0 every difficulty plays one step easier and keeps its name: Hunter plays the song's built Cat chart with the old Cat settings, Cat plays the built Kitten chart with the old Kitten settings, and Kitten plays the built Kitten chart thinned to at least 1 s between notes. No difficulty has chords now. Stars earned before are kept.
 
 ### Scoring
 - Perfect +100, Great +70, Good +40. These are multiplied by the combo multiplier.
 - Miss −50 and stray tap −25. Letting go of a hold early is −25. Penalties are scaled by the difficulty's penalty multiplier.
 - Finishing a hold gives +50 × the combo multiplier.
 - Combo multiplier: x2 at a combo of 10, x3 at 25, x4 at 50. A miss, a stray tap, or an early release resets the combo.
-- A miss ducks the vocal stem to 15% for about 0.45 s, so the singing cuts out.
+- A miss ducks the vocal stem to 15% for about 0.45 s, so the singing cuts out. On a finished mix (no vocal stem) a miss dips the whole song to 40% instead.
 - Dizzy cat: 4 stray taps within 2 s lock the lanes for 1 s while the cat spins.
 - The score never goes below 0.
 - Accuracy = (Perfect + 0.75·Great + 0.4·Good) / (notes + 0.5·stray taps).
@@ -112,7 +116,7 @@ The menus become a town the cat walks around in.
 
 ### Boss fights (Update 1)
 - Night City's boss is Final Boss Night, on Hunter only (no difficulty choice). In the Concert Hall it is the boss tile; tapping it starts the fight. A big boss demon sits above the lanes with a health bar.
-- Boss health = 55% of the score of a perfect run on Hunter (every note Perfect and every hold finished, with combo multipliers).
+- Boss health = 27.5% of the score (55% before v3.3.0) of a perfect run on Hunter (every note Perfect and every hold finished, with combo multipliers).
 - The fight's stars and best score are saved like a normal song and count toward gates and badges.
 - Every hit drains health in proportion to the points earned. On a miss, the boss laughs.
 - She wins if the boss's health reaches 0 by the end of the song. Losing still pays out fish (the normal formula), with a "try again" message.
@@ -135,7 +139,7 @@ The menus become a town the cat walks around in.
 ### Badges (Update 1)
 First Song, Full Combo (no miss or stray), All Perfect, 3 stars on every Night City song, Boss Beaten, Boss with No Miss, 10 / 50 / 100 golden demons, Level 10 / 25 / 50, Shopaholic (10 items), Sticker Collector (all Night City stickers at bronze).
 - Badges give no fish.
-- All Perfect: every note Perfect and no stray taps. 3 stars on every Night City song: 3 stars on each song at any difficulty (Remix doesn't count). Boss with No Miss: win with no misses and no early hold releases; stray taps are allowed. Shopaholic: 10 items bought with fish (free items and gifts don't count).
+- All Perfect: every note Perfect and no stray taps. 3 stars on every Night City song: 3 stars on each of the five original song-maker songs at any difficulty (Remix doesn't count); imported songs are a bonus and not needed. Boss with No Miss: win with no misses and no early hold releases; stray taps are allowed. Shopaholic: 10 items bought with fish (free items and gifts don't count).
 - Saves from before Update 1 get the badges their progress already earns (for example First Song).
 
 ### Daily missions (Town Hall, Update 1)
@@ -155,9 +159,9 @@ First Song, Full Combo (no miss or stray), All Perfect, 3 stars on every Night C
 - Every day each song gets a new note pattern, using the same audio, generated from a seed of date + song id.
 - Variations: lanes swapped or mirrored, drum fills shifted, and a different selection of notes within the difficulty's spacing rules.
 - Remix plays earn 1.2× fish (all fish from that play, golden demons included). Level-up fish are not multiplied.
-- All 5 songs are in the Radio Station, with Final Boss Night as a normal song (no boss). She picks a difficulty as usual.
+- All songs are in the Radio Station, with Final Boss Night as a normal song (no boss). She picks a difficulty as usual.
 - Remix stars and best scores are kept separately (`remixBest`). They don't count toward gates or the 3-star badge, but Remix plays give XP and count for missions, stickers and badges. The first-clear bonus applies once per Remix song and difficulty.
-- How a remix is built: notes come from all three of the song's charts; a seeded random weight picks among them using the difficulty's minimum gap and hold rules; about 15% of drum notes are dropped; the lanes are swapped or mirrored with one of 6 patterns; Hunter keeps its chords.
+- How a remix is built: notes come from all three of the song's charts; a seeded random weight picks among them using the difficulty's minimum gap and hold rules (Kitten 1 s, Cat 0.55 s, Hunter 0.3 s); about 15% of drum notes are dropped; the lanes are swapped or mirrored with one of 6 patterns. No chords.
 
 ### Later updates
 - **Update 2:** Candy Lane. 3 new songs plus a boss song (via `tools/song-maker`), new store stock, and the Dance Studio, where her cat dances to any song in her current look.
