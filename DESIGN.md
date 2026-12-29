@@ -90,6 +90,8 @@ The menus become a town the cat walks around in.
 
 ### Town (Update 1)
 - Top-down 2D town. The camera follows the cat.
+- Look (v3.5): the streets, buildings, trees, lamps and fountain are 3D models rendered in Blender (`tools/town-art/`), seen from the front and a little above, under a starry night sky with a crescent moon and a far-off skyline. Each shop has its own shape: Boutique with a bow and dresses in the windows, Hat Shop under a giant wizard hat, Concert Hall with columns, a bulb marquee and a star sign, Paint Salon with an icing roof and a paint palette, Gear Shop with a saw-tooth roof and a wand, her house with a heart and flower boxes, Pet Shop shaped like a big dog-house, Town Hall with a clock tower, Sparkle Shop with a pink gem, Radio Station with an antenna. Each door keeps its round picture sign. If the art files fail to load, the town draws itself the old flat way.
+- Town animations: stars twinkle, windows glow, the Concert Hall bulbs chase, the radio antenna blinks, the fountain sprays. When she walks up to a door it glows, the building gives a little bounce, and its shopkeeper (if it has one) pops into the doorway and waves.
 - A floating on-screen joystick in the bottom-left moves the cat, with a walk animation.
 - Buildings block movement. Walking into a door enters that building's interior screen. A back arrow returns her to the street.
 - Her pet follows her around town.

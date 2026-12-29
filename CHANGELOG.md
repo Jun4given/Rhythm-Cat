@@ -2,6 +2,11 @@
 
 Newest first. Every update gets an entry: version, date, what changed. Keep `VERSION` in `sw.js` in step.
 
+## v3.5.0 — 2026-12-29
+- New town look, made in Blender: every building, tree, lamp and the fountain is a rendered 3D model, each shop with its own shape (a giant wizard hat for the Hat Shop, a dog-house Pet Shop, a clock tower on the Town Hall, a pink gem on the Sparkle Shop and more). New streets, crosswalks, lawn and plaza with lamp light, and a starry sky with a moon and a skyline.
+- The town comes alive: twinkling stars, glowing windows, chasing marquee bulbs, a blinking radio antenna. Walking up to a door makes it glow and the building bounce, and the shopkeeper waves from the doorway.
+- Gameplay, doors and save data are unchanged. The art lives in `town/` and is cached for offline play; the Blender script is `tools/town-art/town.py`.
+
 ## v3.4.0 — 2026-12-29
 - Stars now come from notes hit: any Perfect, Great or Good counts. 3 stars at 80% of notes, 2 at 75%, 1 at 50%. Timing only changes the score.
 - Perfect is a little easier: every difficulty's Perfect window is 15 ms wider.
