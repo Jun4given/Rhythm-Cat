@@ -2,6 +2,14 @@
 
 Newest first. Every update gets an entry: version, date, what changed. Keep `VERSION` in `sw.js` in step.
 
+## v3.4.0 — 2026-12-29
+- Stars now come from notes hit: any Perfect, Great or Good counts. 3 stars at 80% of notes, 2 at 75%, 1 at 50%. Timing only changes the score.
+- Perfect is a little easier: every difficulty's Perfect window is 15 ms wider.
+- Timing check in the grown-up settings: shows whether her taps land early or late, with a Fix timing button.
+- Stats hub for grown-ups (grown-up settings, then Stats): minutes per day, sessions, songs played and quit, difficulty picks, cat level over time, average stars, notes hit, timing, misses per lane, buildings visited, fish earned and spent, what she wears, boss fights, missions and chests, plus short suggestions. Saved on the tablet only.
+- Favorites wall in her house: a podium of her most-played songs, her level, total stars and favorite building, in pictures.
+- New save field `stats`; old saves start counting from this update. Save key is still `rhythmcat.v2`.
+
 ## v3.3.0 — 2026-12-29
 - Three new songs in the Concert Hall and Radio Station: Stand Tall, Midnight Dancer and This Is My Sound. They play as one finished mix, so a miss dips the whole song instead of the singing. Charts come from the new `tools/song-maker/import_mix.py`.
 - Every difficulty is one step easier and keeps its name: Hunter plays like the old Cat, Cat like the old Kitten, and Kitten is a new, sparser chart with wider timing and slower notes.

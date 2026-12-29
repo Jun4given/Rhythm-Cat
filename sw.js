@@ -1,5 +1,5 @@
 // Bump VERSION whenever any file changes so players get the update.
-const VERSION = 'rhythm-cat-v3.3.0';
+const VERSION = 'rhythm-cat-v3.4.0';
 const SONGS = ['pawsup', 'neon', 'moon', 'shadow', 'boss', 'golden'];
 const MIXES = ['standtall', 'dancer', 'mysound']; // one mixed file each, no voice stem
 const FILES = [

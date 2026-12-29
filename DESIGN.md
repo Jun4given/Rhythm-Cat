@@ -37,9 +37,9 @@ Most songs have two MP3 stems: `songs/<id>-music.mp3` and `songs/<id>-voice.mp3`
 
 | | Perfect | Great | Good | Penalty multiplier | Fall time | Lane area | Note and pad size |
 |---|---|---|---|---|---|---|---|
-| Kitten | ±90 ms | ±150 ms | ±220 ms | 0.2 | 3.4 s | 76% of width | biggest |
-| Cat | ±70 ms | ±120 ms | ±180 ms | 0.5 | 3.0 s | 76% | big |
-| Hunter | ±50 ms | ±90 ms | ±140 ms | 1 | 2.2 s | 70% | medium |
+| Kitten | ±105 ms | ±150 ms | ±220 ms | 0.2 | 3.4 s | 76% of width | biggest |
+| Cat | ±85 ms | ±120 ms | ±180 ms | 0.5 | 3.0 s | 76% | big |
+| Hunter | ±65 ms | ±90 ms | ±140 ms | 1 | 2.2 s | 70% | medium |
 
 The whole lane is the tap area, so wider lanes mean bigger targets. Longer fall times also spread the notes further apart on screen.
 
@@ -53,8 +53,8 @@ Since v3.3.0 every difficulty plays one step easier and keeps its name: Hunter p
 - A miss ducks the vocal stem to 15% for about 0.45 s, so the singing cuts out. On a finished mix (no vocal stem) a miss dips the whole song to 40% instead.
 - Dizzy cat: 4 stray taps within 2 s lock the lanes for 1 s while the cat spins.
 - The score never goes below 0.
-- Accuracy = (Perfect + 0.75·Great + 0.4·Good) / (notes + 0.5·stray taps).
-- Stars: 3 at accuracy ≥ 0.90, 2 at ≥ 0.75, 1 at ≥ 0.55, otherwise 0.
+- Stars come from the share of notes hit, where a Perfect, Great or Good all count as a hit (since v3.4.0): 3 stars at ≥ 80%, 2 at ≥ 75%, 1 at ≥ 50%, otherwise 0. Timing quality and stray taps only change the score.
+- Perfect windows are 15 ms wider than in v3.3.0 (see the difficulty table).
 - Fish earned = round(score / 400) + 15·stars, plus 30 for the first time she gets at least 1 star on that song and difficulty. Fish never decrease except when she buys something.
 
 ### Shop items (current)
@@ -73,11 +73,12 @@ Since v3.3.0 every difficulty plays one step easier and keeps its name: Hunter p
 - She can preview any item on the cat before buying it, locked ones included.
 
 ### Grown-up settings
-Opened by holding the gear for 1.5 s (in town, and in the Concert Hall and Radio Station song lists). Contains volume, a timing offset (±300 ms), a 12-click tap test, a two-tap reset of all progress (stars, fish, levels, stickers, badges, missions, everything bought), and the version number.
+Opened by holding the gear for 1.5 s (in town, and in the Concert Hall and Radio Station song lists). Contains volume, a timing offset (±300 ms), a 12-click tap test, a timing check (the median early/late of her last 40–300 hits, shown when there are at least 40; when it is 15 ms or more off, a Fix timing button adds it to the offset and starts measuring again), a Stats button (the stats hub below), a two-tap reset of all progress (stars, fish, levels, stickers, badges, missions, everything bought), and the version number.
 
 ### Save data
 Stored in localStorage under the key `rhythmcat.v2`: `{fish, best:{song:{diff:{stars,score}}}, owned:["cat:id"], look:{fur,pattern,eyes,band,hat,outfit,gear,fx,stage,pet}, vol, offset}`.
 Added in Update 1 (v3.0), each with a default: `xp` (total), `lvl` (highest level already paid out), `bought` (items bought with fish), `pops:{l0,l1,l2,l3,golden,boss}` (sticker counts), `badges:[id]`, `chestDay` (local date of the last chest), `mis:{day,on,list:[{id,prog,reward,claimed}]}`, `remixBest:{song:{diff:{stars,score}}}`, `bossWins`, and `look.pet` (default `none`).
+Added in v3.4.0, with a default: `stats:{seen, since, songs:{id:{rx, kitten|cat|hunter:{p,f,q,h,t,s}}}, days:{YYYY-MM-DD:{sec,ses,pl,d:[k,c,h],sf,sp,lv,st}} (last 60 days), bld:{id:{n,sec}}, lane:{h:[4],m:[4]}, tim:[ms] (last 300 hits), fin, fout, wear:{"cat:id":plays}, boss:{t,w}, mis, chest, retry, dizzy, quit}`.
 A save from before Update 1 gets catch-up XP from its best scores (round(score/100) + 25·stars per song and difficulty), with no level-up fish for those levels, and `bought` starts at the number of items it owns.
 New fields must be added with defaults. Never rename or remove fields.
 
@@ -111,7 +112,20 @@ The menus become a town the cat walks around in.
 - **Stage Designer** (counter inside the Concert Hall): stages.
 - **Pet Shop** (new): pets follow her in town and sit beside her cat during songs, cheering on hits. Pets: bunny 300, puppy 350, owl 450, slime buddy (a friendly demon) 500, baby dragon 700, unicorn 900. No tigers. One pet at a time, with a "no pet" option.
 - **Radio Station:** daily remix (see below).
-- **Her House:** sticker book, trophy shelf (badges), and an outfit mirror where she can equip anything she owns.
+- **Her House:** sticker book, trophy shelf (badges), an outfit mirror where she can equip anything she owns, and a favorites wall (pictures only): a podium of her 3 most-played songs with play counts, her cat level, total stars, and the building she visits most.
+
+### Stats hub (grown-ups)
+Opened from the grown-up settings (behind the gear hold). Everything stays on the tablet. Counting starts the first time a save loads v3.4.0, so it has no history from before.
+- Overview: active minutes today and last 7 days, sessions, songs started, cat level, total stars.
+- "Worth a look": short suggestions from the numbers (timing off by 15 ms or more; a song quit on 40% of 4+ plays; a song with under 60% of notes hit over 100+ notes; a lane missed 12 points more than the best lane; never picks Hunter after 10+ plays; 5+ dizzy cats).
+- Minutes per day (last 14 days, bar chart, tap a bar for its value).
+- Average level, three ways: difficulty picks over the last 30 days (share bar and average, 1 = Kitten to 3 = Hunter), cat level at the end of each day played (last 30 days), and average stars per finished song (30 and 7 days).
+- Songs: plays, finished, quit, remix plays, average stars, notes hit, best stars per difficulty.
+- Timing and lanes: early/late, Fix timing, hits and misses per lane, songs replayed right away, dizzy cats.
+- Town: visits and active minutes per building (song time counts for the Concert Hall and Radio Station).
+- Shopping and rewards: fish earned and spent, items bought, most worn in songs, owned but not worn since counting began. Boss fights tried and won, missions claimed, chests opened.
+- Active time counts while the screen is on and she touched it in the last minute, or a song is playing. A session starts when she comes back after 10 minutes away.
+- Reset all progress does not clear the stats.
 - Shopkeepers: Boutique bunny, Hat Shop raccoon, Paint Salon frog, Gear Shop bear, Sparkle Shop mouse, Pet Shop panda, Stage Designer penguin, Town Hall owl.
 
 ### Boss fights (Update 1)
