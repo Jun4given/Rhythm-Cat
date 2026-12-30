@@ -1,5 +1,5 @@
 // Bump VERSION whenever any file changes so players get the update.
-const VERSION = 'rhythm-cat-v3.6.0';
+const VERSION = 'rhythm-cat-v3.6.1';
 const SONGS = ['pawsup', 'neon', 'moon', 'shadow', 'boss', 'golden'];
 const MIXES = ['standtall', 'dancer', 'mysound']; // one mixed file each, no voice stem
 const TOWN = ['b-boutique', 'b-hats', 'b-concert', 'b-salon', 'b-gearshop', 'b-house', 'b-petshop', 'b-townhall', 'b-sparkle', 'b-radio', 'tree', 'lamp', 'fount', 'sky', 'ground']; // town art from tools/town-art

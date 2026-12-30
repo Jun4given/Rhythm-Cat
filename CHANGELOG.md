@@ -2,6 +2,9 @@
 
 Newest first. Every update gets an entry: version, date, what changed. Keep `VERSION` in `sw.js` in step.
 
+## v3.6.1 — 2026-12-30
+- On Christmas items she can't buy yet, the snowflake moved to the top right so it no longer covers the level number.
+
 ## v3.6.0 — 2026-12-29
 - Over 90 new things to buy across every shop: new outfits (tutu, overalls, raincoat, pajamas, princess gown, hero suit), hats (flower crown, bunny ears, party hat, top hat, beanie, tiara), gear (guitar, paintbrush, balloon, umbrella, lollipop, tambourine), fur, patterns, eyes, headbands, tap effects, pets (hamster, kitten, turtle, penguin, fox, axolotl) and stages (Beach, Under the Sea, Rainbow Clouds).
 - New slots: shoes in the Boutique and glasses in the Hat Shop.
